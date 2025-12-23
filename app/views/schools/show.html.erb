@@ -1,0 +1,17 @@
+<div class="card">
+  <div class="card-header">School Details</div>
+  <div class="card-body">
+    <p><strong>Name:</strong> <%= @school.name %></p>
+    <p><strong>Address:</strong> <%= @school.address %></p>
+    <p><strong>Phone:</strong> <%= @school.phone %></p>
+    <p><strong>Email:</strong> <%= @school.email %></p>
+
+    <div class="actions">
+      <% if can? :update, @school %>
+        <%= link_to "Edit", edit_school_path(@school), class: "btn btn-primary" %>
+      <% end %>
+      <%= link_to "Back", schools_path, class: "btn btn-secondary" %>
+    </div>
+  </div>
+</div>
+

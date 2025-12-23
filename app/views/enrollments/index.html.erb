@@ -1,0 +1,42 @@
+<div class="page-header">
+  <h1 class="page-title">Enrollments</h1>
+</div>
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Batch</th>
+        <th>Course</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @enrollments.each do |enrollment| %>
+        <tr>
+          <td><%= enrollment.user.name %></td>
+          <td><%= enrollment.batch.name %></td>
+          <td><%= enrollment.batch.course.name %></td>
+          <td>
+            <span class="badge badge-<%= enrollment.approved? ? 'success' : enrollment.pending? ? 'warning' : 'danger' %>">
+              <%= enrollment.status.humanize %>
+            </span>
+          </td>
+          <td>
+            <%= link_to "Show", enrollment, class: "btn btn-sm btn-secondary" %>
+            <% if can?(:approve, enrollment) && enrollment.pending? %>
+              <%= link_to "Approve", approve_enrollment_path(enrollment), method: :patch, class: "btn btn-sm btn-success" %>
+              <%= link_to "Reject", reject_enrollment_path(enrollment), method: :patch, class: "btn btn-sm btn-danger" %>
+            <% end %>
+            <% if can?(:destroy, enrollment) %>
+              <%= link_to "Delete", enrollment, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+

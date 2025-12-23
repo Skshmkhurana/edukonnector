@@ -1,0 +1,64 @@
+<div class="card">
+  <div class="card-header">Batch Details</div>
+  <div class="card-body">
+    <p><strong>Name:</strong> <%= @batch.name %></p>
+    <p><strong>Course:</strong> <%= @batch.course.name %></p>
+    <p><strong>Start Date:</strong> <%= @batch.start_date %></p>
+    <p><strong>End Date:</strong> <%= @batch.end_date %></p>
+    <p><strong>Status:</strong>
+      <% if @batch.active? %>
+        <span class="badge badge-success">Active</span>
+      <% elsif @batch.end_date < Date.current %>
+        <span class="badge badge-danger">Completed</span>
+      <% else %>
+        <span class="badge badge-info">Upcoming</span>
+      <% end %>
+    </p>
+
+    <% if can? :read_classmates, @batch %>
+      <h3>Classmates</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Enrollment Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @batch.students.each do |student| %>
+              <tr>
+                <td><%= student.name %></td>
+                <td><%= student.email %></td>
+                <td>
+                  <% enrollment = student.enrollments.find_by(batch_id: @batch.id) %>
+                  <span class="badge badge-<%= enrollment&.approved? ? 'success' : enrollment&.pending? ? 'warning' : 'danger' %>">
+                    <%= enrollment&.status&.humanize || 'N/A' %>
+                  </span>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+
+    <% if current_user.student? && can?(:create, Enrollment) %>
+      <% unless current_user.enrollments.exists?(batch_id: @batch.id) %>
+        <%= form_with(url: enrollments_path, local: true) do |form| %>
+          <%= form.hidden_field :batch_id, value: @batch.id, name: "enrollment[batch_id]" %>
+          <%= form.submit "Request Enrollment", class: "btn btn-primary" %>
+        <% end %>
+      <% end %>
+    <% end %>
+
+    <div class="actions">
+      <% if can? :update, @batch %>
+        <%= link_to "Edit", edit_batch_path(@batch), class: "btn btn-primary" %>
+      <% end %>
+      <%= link_to "Back", batches_path, class: "btn btn-secondary" %>
+    </div>
+  </div>
+</div>
+

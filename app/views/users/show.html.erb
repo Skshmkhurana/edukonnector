@@ -1,0 +1,20 @@
+<div class="card">
+  <div class="card-header">User Details</div>
+  <div class="card-body">
+    <p><strong>Name:</strong> <%= @user.name %></p>
+    <p><strong>Email:</strong> <%= @user.email %></p>
+    <p><strong>Role:</strong> <span class="badge badge-info"><%= @user.role.humanize %></span></p>
+    <p><strong>School:</strong> <%= @user.school&.name || 'N/A' %></p>
+
+    <div class="actions">
+      <% if can? :update, @user %>
+        <%= link_to "Edit", edit_user_path(@user), class: "btn btn-primary" %>
+      <% end %>
+      <% if can? :read_progress, @user %>
+        <%= link_to "View Progress", progress_user_path(@user), class: "btn btn-info" %>
+      <% end %>
+      <%= link_to "Back", users_path, class: "btn btn-secondary" %>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,37 @@
+<div class="card">
+  <div class="card-header">Progress - <%= @user.name %></div>
+  <div class="card-body">
+    <h3>Enrollments</h3>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Course</th>
+            <th>Batch</th>
+            <th>Status</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @user.enrollments.approved.includes(:batch).each do |enrollment| %>
+            <tr>
+              <td><%= enrollment.batch.course.name %></td>
+              <td><%= enrollment.batch.name %></td>
+              <td>
+                <span class="badge badge-success"><%= enrollment.status.humanize %></span>
+              </td>
+              <td><%= enrollment.batch.start_date %></td>
+              <td><%= enrollment.batch.end_date %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="actions">
+      <%= link_to "Back", @user, class: "btn btn-secondary" %>
+    </div>
+  </div>
+</div>
+

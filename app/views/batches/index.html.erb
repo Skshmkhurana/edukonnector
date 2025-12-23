@@ -1,0 +1,53 @@
+<div class="page-header">
+  <h1 class="page-title">Batches</h1>
+  <% if can? :create, Batch %>
+    <%= link_to "New Batch", new_batch_path, class: "btn btn-primary" %>
+  <% end %>
+</div>
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Course</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @batches.each do |batch| %>
+        <tr>
+          <td><%= batch.name %></td>
+          <td><%= batch.course.name %></td>
+          <td><%= batch.start_date %></td>
+          <td><%= batch.end_date %></td>
+          <td>
+            <% if batch.active? %>
+              <span class="badge badge-success">Active</span>
+            <% elsif batch.end_date < Date.current %>
+              <span class="badge badge-danger">Completed</span>
+            <% else %>
+              <span class="badge badge-info">Upcoming</span>
+            <% end %>
+          </td>
+          <td>
+            <%= link_to "Show", batch, class: "btn btn-sm btn-secondary" %>
+            <% if can? :update, batch %>
+              <%= link_to "Edit", edit_batch_path(batch), class: "btn btn-sm btn-primary" %>
+            <% end %>
+            <% if can? :read_classmates, batch %>
+              <%= link_to "Classmates", classmates_batch_path(batch), class: "btn btn-sm btn-info" %>
+            <% end %>
+            <% if can? :destroy, batch %>
+              <%= link_to "Delete", batch, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+

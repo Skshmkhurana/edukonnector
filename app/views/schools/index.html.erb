@@ -1,0 +1,40 @@
+<div class="page-header">
+  <h1 class="page-title">Schools</h1>
+  <% if can? :create, School %>
+    <%= link_to "New School", new_school_path, class: "btn btn-primary" %>
+  <% end %>
+</div>
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Address</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @schools.each do |school| %>
+        <tr>
+          <td><%= school.name %></td>
+          <td><%= school.address %></td>
+          <td><%= school.phone %></td>
+          <td><%= school.email %></td>
+          <td>
+            <%= link_to "Show", school, class: "btn btn-sm btn-secondary" %>
+            <% if can? :update, school %>
+              <%= link_to "Edit", edit_school_path(school), class: "btn btn-sm btn-primary" %>
+            <% end %>
+            <% if can? :destroy, school %>
+              <%= link_to "Delete", school, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+

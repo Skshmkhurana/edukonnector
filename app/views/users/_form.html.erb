@@ -1,0 +1,39 @@
+<%= form_with(model: user, local: true) do |form| %>
+  <% if user.errors.any? %>
+    <div id="error_explanation" class="alert alert-danger">
+      <h2><%= pluralize(user.errors.count, "error") %> prohibited this user from being saved:</h2>
+      <ul>
+        <% user.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :name, class: "form-label" %>
+    <%= form.text_field :name, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :email, class: "form-label" %>
+    <%= form.email_field :email, class: "form-control" %>
+  </div>
+
+  <% if current_user.admin? %>
+    <div class="form-group">
+      <%= form.label :role, class: "form-label" %>
+      <%= form.select :role, options_for_select([['Admin', 'admin'], ['School Admin', 'school_admin'], ['Student', 'student']], user.role), {}, { class: "form-control" } %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :school_id, class: "form-label" %>
+      <%= form.collection_select :school_id, School.all, :id, :name, { prompt: "Select School", include_blank: true }, { class: "form-control" } %>
+    </div>
+  <% end %>
+
+  <div class="actions">
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>
+

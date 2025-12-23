@@ -1,0 +1,38 @@
+<div class="page-header">
+  <h1 class="page-title">Courses</h1>
+  <% if can? :create, Course %>
+    <%= link_to "New Course", new_course_path, class: "btn btn-primary" %>
+  <% end %>
+</div>
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>School</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @courses.each do |course| %>
+        <tr>
+          <td><%= course.name %></td>
+          <td><%= truncate(course.description, length: 50) %></td>
+          <td><%= course.school.name %></td>
+          <td>
+            <%= link_to "Show", course, class: "btn btn-sm btn-secondary" %>
+            <% if can? :update, course %>
+              <%= link_to "Edit", edit_course_path(course), class: "btn btn-sm btn-primary" %>
+            <% end %>
+            <% if can? :destroy, course %>
+              <%= link_to "Delete", course, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+

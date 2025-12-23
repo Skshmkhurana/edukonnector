@@ -1,0 +1,37 @@
+<div class="card">
+  <div class="card-header">Classmates - <%= @batch.name %></div>
+  <div class="card-body">
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Enrollment Status</th>
+            <th>Enrolled At</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @classmates.each do |student| %>
+            <tr>
+              <td><%= student.name %></td>
+              <td><%= student.email %></td>
+              <td>
+                <% enrollment = student.enrollments.find_by(batch_id: @batch.id) %>
+                <span class="badge badge-<%= enrollment&.approved? ? 'success' : enrollment&.pending? ? 'warning' : 'danger' %>">
+                  <%= enrollment&.status&.humanize || 'N/A' %>
+                </span>
+              </td>
+              <td><%= enrollment&.created_at&.strftime("%B %d, %Y") || 'N/A' %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="actions">
+      <%= link_to "Back to Batch", @batch, class: "btn btn-secondary" %>
+    </div>
+  </div>
+</div>
+
