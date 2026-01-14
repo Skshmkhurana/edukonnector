@@ -24,7 +24,7 @@ gem "jbuilder"
 
 # Authentication
 gem "devise", "~> 4.9"
-gem "devise-jwt", "~> 0.11"
+gem "devise-jwt", "~> 0.13"
 
 # Authorization
 gem "cancancan", "~> 3.5"
